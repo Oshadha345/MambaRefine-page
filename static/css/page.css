@@ -292,3 +292,48 @@ h1 span{color:#63e2ed}
  .bar{gap:9px}.bar .switch button{font-size:11px}
  .tile{font-size:11px}
 }
+
+/* Publication and reproducibility */
+.accepted{font:600 14px/1.5 var(--sans);margin:13px 0 0;letter-spacing:-.01em}
+.accepted a{color:var(--accent)}
+.accepted a:hover,.lineage a:hover{text-decoration:underline;text-underline-offset:3px}
+.accepted span{white-space:nowrap;color:var(--body);font-weight:500}
+.bench h1{margin-top:12px}
+.refine h1{margin-top:17px}
+.refine .accepted a{color:#97f0fa}
+.refine .accepted span{color:#e3edf3}
+.lineage{border-top:1px solid #cedee2;padding-top:30px;margin:38px auto 0;max-width:780px}
+.lineage h3{font-size:clamp(23px,2.4vw,29px);line-height:1.2}
+.lineage p{margin-top:12px;font-size:16px;line-height:1.65}
+.lineage a{color:var(--accent);font-weight:600}
+.lineage strong,.section-head strong{color:var(--ink);font-weight:600}
+#reproducibility{padding:clamp(48px,5vw,74px) 0}
+.refine #reproducibility{padding-top:0}
+.spec{max-width:768px}
+.spec .eyebrow{font:700 .9rem/1.35 var(--display);color:#60707b;margin-bottom:.5rem}
+.spec h2{font:700 2rem/1.14 var(--display);letter-spacing:-.04em;margin-bottom:1.4rem}
+.spec .lead{color:var(--body);font-size:16px;line-height:1.5}
+.reproducibility-table{width:100%;font-size:.84rem;line-height:1.25;margin-top:.75rem;border-collapse:collapse;color:var(--ink)}
+.reproducibility-table th,.reproducibility-table td{padding:.28em .5em;vertical-align:top;text-align:left}
+.reproducibility-table tr+tr{border-top:1px solid #d5dce0}
+.reproducibility-table th{width:18%;color:var(--body);font:700 1em/1.25 var(--display);white-space:nowrap}
+.reproducibility-table td{width:32%}
+.bench .citation{border-top:1px solid var(--line)}
+@media(min-width:741px) and (max-width:940px){
+ .top{gap:16px}
+ nav{gap:14px}
+ nav a{font-size:13px}
+ .cite-link{padding-inline:14px}
+ .brand{font-size:19px}
+}
+@media(max-width:740px){
+ .accepted{font-size:12px}
+ .lineage p,.spec .lead{font-size:15px}
+ .spec h2{font-size:28px;margin-bottom:18px}
+ .spec{width:90%}
+}
+@media(max-width:700px){
+ .reproducibility-table tr{display:grid;grid-template-columns:39% minmax(0,1fr)}
+ .reproducibility-table th,.reproducibility-table td{width:auto;padding:.55em .3em;white-space:normal}
+ .reproducibility-table tr>*:nth-child(n+3){border-top:1px solid #d5dce0}
+}

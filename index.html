@@ -23,16 +23,16 @@
 <link rel="canonical" href="https://oshadha345.github.io/MambaRefine-page/">
 <link rel="icon" type="image/svg+xml" href="./static/images/mark.svg">
 <link rel="stylesheet" href="./static/css/fonts.css">
-<link rel="stylesheet" href="./static/css/page.css">
-<link rel="stylesheet" href="./static/css/results.css">
-<script defer src="./static/js/index.js"></script>
-<script defer src="./static/js/results.js"></script>
+<link rel="stylesheet" href="./static/css/page.css?v=9883d9bb78e5">
+<link rel="stylesheet" href="./static/css/results.css?v=08cc3d834e1c">
+<script defer src="./static/js/index.js?v=84c7de34f9b1"></script>
+<script defer src="./static/js/results.js?v=5cb8e6f445c2"></script>
 </head>
 <body class="refine">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap top">
 <a class="brand" href="#overview"><img src="./static/images/mark.svg" alt="" width="34" height="34">MambaRefine-CD</a>
-<nav id="main-nav" aria-label="Sections"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#explore">Examples</a></nav>
+<nav id="main-nav" aria-label="Sections"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#explore">Examples</a><a href="#reproducibility">Reproducibility</a></nav>
 <a class="cite-link" href="#cite"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7v7l-4 5H3l3-5H3zM14 6h7v7l-4 5h-3l3-5h-3z"/></svg>Cite</a>
 <button id="menu" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 17h18"/></svg></button>
 </div></header>
@@ -40,6 +40,7 @@
 <section class="mast" id="overview"><div class="wrap hero-layout">
  <div class="intro">
  <a class="venue" href="https://mercon.uom.lk/" title="2026 Moratuwa Engineering Research Conference (MERCon)"><img src="./static/images/mercon.png" alt="MERCon 2026 conference website"></a>
+ <p class="accepted"><a href="https://doi.org/10.1109/MERCon71835.2026.11691356">Accepted at MERCon 2026</a> <span>· Moratuwa, Sri Lanka</span></p>
  <h1>MambaRefine<span>-CD</span></h1>
  <p class="subtitle">MambaVision with <span style="white-space:nowrap">Region-Boundary</span> Temporal Refinement</p>
  <div class="authors"><a href="https://scholar.google.com/citations?user=MxZgkDYAAAAJ&amp;hl=en" aria-label="Dineth Perera on Google Scholar">Dineth Perera</a><a href="https://scholar.google.com/citations?user=UDKKZlgAAAAJ&amp;hl=en" aria-label="Thaariq Firdous on Google Scholar">Thaariq Firdous</a><a href="https://scholar.google.com/citations?user=9lirV1kAAAAJ&amp;hl=en" aria-label="Oshadha Samarakoon on Google Scholar">Oshadha Samarakoon</a><a href="https://scholar.google.com/citations?user=6_XOJbsAAAAJ&amp;hl=en" aria-label="Roshan Godaliyadda on Google Scholar">Roshan Godaliyadda</a><a href="https://scholar.google.com/citations?user=uJvb7zwAAAAJ&amp;hl=en" aria-label="Parakrama Ekanayake on Google Scholar">Parakrama Ekanayake</a><a href="https://scholar.google.com/citations?user=f5h5ByUAAAAJ&amp;hl=en" aria-label="Vijitha Herath on Google Scholar">Vijitha Herath</a></div>
@@ -195,6 +196,11 @@
 <p class="mr-note">The residual head alone (A5) scores below A4. The full training and refinement pipeline (A6) gives the highest boundary scores in this study.</p>
 </article></div>
 
+ <aside class="lineage">
+  <h3>Why we separated regions from boundaries</h3>
+  <p>Our <a href="https://oshadha345.github.io/SSM-Bench-page/#results">IGARSS benchmark</a> found that land-cover models struggled to transfer from urban to rural scenes. They made more errors at class boundaries than inside regions. We focused on that boundary problem in change detection.</p>
+  <p>Here, the full pipeline raises DSIFN-CD boundary F1 from <strong>61.36% to 71.94%</strong> over the MambaVision-FPN baseline. In <a href="https://oshadha345.github.io/ORBIT-Mamba-page/#inference">ORBIT-Mamba</a>, we moved boundary supervision into training so the deployed model can predict change without a separate boundary branch.</p>
+ </aside>
 </div></section>
 <section id="explore" class="block"><div class="wrap">
  <div class="section-head"><div class="kicker">Visual comparison</div><h2>Inspect a prediction</h2><p>Compare two dates with the reference and predicted masks. Select a panel to enlarge it.</p></div>
@@ -211,6 +217,25 @@
  </div>
  <div class="legend" aria-live="polite"></div>
  </div></div></section>
+<section id="reproducibility" aria-labelledby="implementation-title">
+ <div class="wrap spec">
+  <p class="eyebrow">Reproducibility</p>
+  <h2 id="implementation-title">Implementation details</h2>
+  <p class="lead">We trained MambaVision-S on pairs of 256 × 256 images. The main results average three runs per dataset using exponential moving average (EMA) weights.</p>
+  <table class="reproducibility-table" aria-labelledby="implementation-title">
+   <tbody>
+     <tr><th id="key-0-0">Optimizer</th><td headers="key-0-0">AdamW</td><th id="key-0-2">Batch size</th><td headers="key-0-2">8</td></tr>
+     <tr><th id="key-1-0">Schedule</th><td headers="key-1-0">50,000 iterations, cosine decay</td><th id="key-1-2">Warm-up</th><td headers="key-1-2">2,500 iterations</td></tr>
+     <tr><th id="key-2-0">Precision</th><td headers="key-2-0">Automatic mixed precision</td><th id="key-2-2">Gradient clipping</th><td headers="key-2-2">0.5</td></tr>
+     <tr><th id="key-3-0">Augmentation</th><td headers="key-3-0">Horizontal and vertical flips</td><th id="key-3-2">Inference</th><td headers="key-3-2">EMA weights</td></tr>
+     <tr><th id="key-4-0">Model size</th><td headers="key-4-0">65.40M parameters</td><th id="key-4-2">Compute</th><td headers="key-4-2">64.08 GFLOPs</td></tr>
+     <tr><th id="key-5-0">DSIFN-CD test</th><td headers="key-5-0">789 images, 3,156 tiles</td><th id="key-5-2">WHU-CD test</th><td headers="key-5-2">762 patches</td></tr>
+     <tr><th id="key-6-0">DSIFN-CD cutoff</th><td headers="key-6-0">0.50</td><th id="key-6-2">WHU-CD cutoff</th><td headers="key-6-2">0.55</td></tr>
+     <tr><th id="key-7-0">Boundary F1</th><td headers="key-7-0">3 px matching tolerance</td><th id="key-7-2">Boundary IoU</th><td headers="key-7-2">3 px contour bands</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
 
 <section id="cite" class="block citation"><div class="wrap">
 <div class="cite-row"><div><div class="kicker">MERCon 2026</div><h2>Citation</h2></div>
