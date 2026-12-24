@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MambaRefine-CD: MambaVision with Region-Boundary Temporal Refinement</title>
+<meta name="description" content="See how MambaRefine-CD locates change in paired satellite images and refines the boundary with a bounded residual correction.">
+<meta name="citation_title" content="MambaRefine-CD: MambaVision with Region-Boundary Temporal Refinement">
+<meta name="citation_author" content="Dineth Perera">
+<meta name="citation_author" content="Thaariq Firdous">
+<meta name="citation_author" content="Oshadha Samarakoon">
+<meta name="citation_author" content="Roshan Godaliyadda">
+<meta name="citation_author" content="Parakrama Ekanayake">
+<meta name="citation_author" content="Vijitha Herath">
+<meta name="citation_conference_title" content="2026 Moratuwa Engineering Research Conference (MERCon)">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_doi" content="10.1109/MERCon71835.2026.11691356">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2607.04403">
+<meta property="og:title" content="MambaRefine-CD: MambaVision with Region-Boundary Temporal Refinement">
+<meta property="og:description" content="See how MambaRefine-CD locates change in paired satellite images and refines the boundary with a bounded residual correction.">
+<meta property="og:image" content="https://oshadha345.github.io/MambaRefine-page/static/images/architecture.webp">
+<meta property="og:url" content="https://oshadha345.github.io/MambaRefine-page/">
+<link rel="canonical" href="https://oshadha345.github.io/MambaRefine-page/">
+<link rel="icon" type="image/svg+xml" href="./static/images/mark.svg">
+<link rel="stylesheet" href="./static/css/fonts.css">
+<link rel="stylesheet" href="./static/css/page.css">
+<link rel="stylesheet" href="./static/css/results.css">
+<script defer src="./static/js/index.js"></script>
+<script defer src="./static/js/results.js"></script>
+</head>
+<body class="refine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap top">
+<a class="brand" href="#overview"><img src="./static/images/mark.svg" alt="" width="34" height="34">MambaRefine-CD</a>
+<nav id="main-nav" aria-label="Sections"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#explore">Examples</a></nav>
+<a class="cite-link" href="#cite"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7v7l-4 5H3l3-5H3zM14 6h7v7l-4 5h-3l3-5h-3z"/></svg>Cite</a>
+<button id="menu" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 17h18"/></svg></button>
+</div></header>
+<main id="main">
+<section class="mast" id="overview"><div class="wrap hero-layout">
+ <div class="intro">
+ <a class="venue" href="https://mercon.uom.lk/" title="2026 Moratuwa Engineering Research Conference (MERCon)"><img src="./static/images/mercon.png" alt="MERCon 2026 conference website"></a>
+ <h1>MambaRefine<span>-CD</span></h1>
+ <p class="subtitle">MambaVision with <span style="white-space:nowrap">Region-Boundary</span> Temporal Refinement</p>
+ <div class="authors"><a href="https://scholar.google.com/citations?user=MxZgkDYAAAAJ&amp;hl=en" aria-label="Dineth Perera on Google Scholar">Dineth Perera</a><a href="https://scholar.google.com/citations?user=UDKKZlgAAAAJ&amp;hl=en" aria-label="Thaariq Firdous on Google Scholar">Thaariq Firdous</a><a href="https://scholar.google.com/citations?user=9lirV1kAAAAJ&amp;hl=en" aria-label="Oshadha Samarakoon on Google Scholar">Oshadha Samarakoon</a><a href="https://scholar.google.com/citations?user=6_XOJbsAAAAJ&amp;hl=en" aria-label="Roshan Godaliyadda on Google Scholar">Roshan Godaliyadda</a><a href="https://scholar.google.com/citations?user=uJvb7zwAAAAJ&amp;hl=en" aria-label="Parakrama Ekanayake on Google Scholar">Parakrama Ekanayake</a><a href="https://scholar.google.com/citations?user=f5h5ByUAAAAJ&amp;hl=en" aria-label="Vijitha Herath on Google Scholar">Vijitha Herath</a></div>
+ <p class="affiliation">University of Peradeniya, Sri Lanka</p>
+ <div class="actions"><a href="https://arxiv.org/abs/2607.04403"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H5V2z M14 2v6h5 M9 12h6 M9 16h5"/></svg>Paper</a><a href="https://github.com/Dineth14/MambaRefine-CD"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Code</a><a href="https://huggingface.co/dineth18/MambaRefine-CD"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2.7 7.2v10L12 22l9.3-4.8v-10L12 2Zm0 20V12L3 7.2M12 12l9-4.8M7.5 4.6l9 5"/></svg>Models</a><a href="https://doi.org/10.1109/MERCon71835.2026.11691356"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7L12 5M13.5 10.5a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12 19"/></svg>DOI</a></div>
+ </div>
+ <figure class="wipe">
+ <div class="wipe-view" role="group" aria-label="WHU-CD building change">
+ <img class="after" src="./static/images/whu-3-edge.webp" alt="WHU-CD second date with reference and predicted building outlines">
+ <img class="before" src="./static/images/whu-3-t1.webp" alt="WHU-CD first date, before construction">
+ <span class="time left">T₁</span><span class="time right">T₂</span>
+ <span class="grip" aria-hidden="true"><i><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></i></span>
+ <input aria-label="Drag to compare before and after construction" type="range" min="0" max="100" value="43">
+ </div>
+ <figcaption><div class="wipe-key"><span>Reference</span><span>Prediction</span></div>
+ <button class="outline-toggle" aria-pressed="true" aria-label="Show building outlines">Outlines<i></i></button></figcaption>
+ </figure>
+</div></section>
+<div class="wrap quick">
+ <div><strong>95.67<small>%</small></strong><span>DSIFN-CD · F1</span></div>
+ <div><strong>95.34<small>%</small></strong><span>WHU-CD · F1</span></div>
+ <div><strong>71.94<small>%</small></strong><span>DSIFN-CD · Boundary F1</span></div>
+</div>
+<section id="method" class="block"><div class="wrap">
+ <div class="section-head"><div class="kicker">Method</div><h2>Find the change. Refine its outline.</h2>
+ <p>A shared encoder reads both dates at four scales. D-RBI combines the features with their signed difference (Δ = F₂ − F₁) and magnitude (|Δ|), then separates region and boundary evidence.</p></div>
+ <div class="pipeline card">
+ <div class="pipe-head"><div class="switch route" role="group" aria-label="Highlight a path"><button aria-pressed="true">Full model</button><button aria-pressed="false">Region</button><button aria-pressed="false">Boundary</button></div><button class="original"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg> Paper diagram</button></div>
+ <div class="pipe-flow">
+ <div class="pair"><div><img loading="lazy" src="./static/images/ds-2-t1.webp" alt="First date"><img loading="lazy" src="./static/images/ds-2-t2.webp" alt="Second date"></div><b>Image pair</b></div>
+ <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+ <div class="cell">MambaVision-S<small>Shared encoder</small></div>
+ <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+ <div class="cell split">D-RBI<small>F₁, F₂, |Δ|, Δ</small></div>
+ <svg class="fork" viewBox="0 0 50 130" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.7"><path class="r-path" d="M0 65 H8 Q16 65 16 57 V24 Q16 16 24 16 H48m-6-5 6 5-6 5"/><path class="b-path" d="M0 65 H8 Q16 65 16 73 V106 Q16 114 24 114 H48m-6-5 6 5-6 5"/></svg>
+ <div class="streams">
+ <div class="cell r-path">Region<small>CRAM-lite + ARF-FPN</small></div>
+ <div class="cell b-path">Boundary<small>Sobel gate · finest scale</small></div>
+ </div>
+ <svg class="fork" viewBox="0 0 50 130" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.7"><path class="r-path" d="M0 16 H20 Q28 16 28 24 V48 Q28 56 36 56 H48m-6-5 6 5-6 5"/><path class="b-path" d="M0 114 H20 Q28 114 28 106 V82 Q28 74 36 74 H48m-6-5 6 5-6 5"/></svg>
+ <div class="cell final">Refinement<small>Bounded residual</small></div>
+ <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+ <div class="map-node"><img loading="lazy" src="./static/images/ds-2-pred.webp" alt="Predicted change area in white"><b>Change map</b></div>
+ </div>
+ <div class="method-note" aria-live="polite"><strong>P<sub>f</sub> = P<sub>c</sub> + 0.1 tanh(ΔP)</strong><span>The region path produces a coarse map. The boundary path adjusts each logit by at most 0.1 before the model converts it to a probability.</span></div>
+ </div>
+ </div></section>
+<section class="block tint" id="results"><div class="wrap">
+ <div class="section-head"><div class="kicker">Results</div><h2>How well do the edges line up?</h2><p>Changed-class F1 measures agreement across the whole changed area. Boundary F1 checks whether the outlines match within three pixels.</p></div>
+ <div class="mr-results"><article class="mr-card mr-benchmark" aria-labelledby="mr-benchmark-heading">
+<div class="mr-head"><h3 id="mr-benchmark-heading">Changed-class performance</h3><p>Selected methods · scores in percent</p></div>
+<div class="mr-switch" data-mr-switch role="group" aria-label="Benchmark dataset" hidden><button type="button" data-mr-target="mr-dsifn" aria-controls="mr-dsifn" aria-pressed="true">DSIFN-CD</button><button type="button" data-mr-target="mr-whu" aria-controls="mr-whu" aria-pressed="false">WHU-CD</button></div>
+<div class="mr-data" id="mr-dsifn"><table class="mr-table">
+<caption class="mr-sr">DSIFN-CD changed-class results in percent. Higher is better.</caption><thead><tr><th scope="col">Model</th>
+<th scope="col">F1<span aria-hidden="true"> ↑</span></th>
+<th scope="col">IoU<span aria-hidden="true"> ↑</span></th>
+<th scope="col">Precision<span aria-hidden="true"> ↑</span></th>
+<th scope="col">Recall<span aria-hidden="true"> ↑</span></th>
+</tr></thead><tbody>
+<tr class="mr-ours"><th scope="row">MambaRefine-CD</th>
+<td>95.67<span class="mr-track" aria-hidden="true"><i style="--mr-value:95.67%"></i></span></td>
+<td>91.71<span class="mr-track" aria-hidden="true"><i style="--mr-value:91.71%"></i></span></td>
+<td>95.47</td>
+<td>95.87</td>
+</tr>
+<tr class="mr-ref"><th scope="row">Mamba-CD</th>
+<td>95.61<span class="mr-track" aria-hidden="true"><i style="--mr-value:95.61%"></i></span></td>
+<td>91.69<span class="mr-track" aria-hidden="true"><i style="--mr-value:91.69%"></i></span></td>
+<td>95.60</td>
+<td>95.61</td>
+</tr>
+<tr class="mr-ref"><th scope="row">ADSFNet</th>
+<td>95.01<span class="mr-track" aria-hidden="true"><i style="--mr-value:95.01%"></i></span></td>
+<td>90.50<span class="mr-track" aria-hidden="true"><i style="--mr-value:90.50%"></i></span></td>
+<td>94.79</td>
+<td>95.24</td>
+</tr>
+<tr class="mr-ref"><th scope="row">ChangeFormer</th>
+<td>86.67<span class="mr-track" aria-hidden="true"><i style="--mr-value:86.67%"></i></span></td>
+<td>76.48<span class="mr-track" aria-hidden="true"><i style="--mr-value:76.48%"></i></span></td>
+<td>88.48</td>
+<td>84.94</td>
+</tr>
+<tr class="mr-ref"><th scope="row">SNUNet</th>
+<td>66.18<span class="mr-track" aria-hidden="true"><i style="--mr-value:66.18%"></i></span></td>
+<td>49.45<span class="mr-track" aria-hidden="true"><i style="--mr-value:49.45%"></i></span></td>
+<td>60.60</td>
+<td>72.89</td>
+</tr>
+</tbody></table><p class="mr-note">The full-model scores average three runs. DSIFN-CD splits vary across the published comparisons.</p></div>
+<div class="mr-data" id="mr-whu"><table class="mr-table">
+<caption class="mr-sr">WHU-CD changed-class results in percent. Higher is better.</caption><thead><tr><th scope="col">Model</th>
+<th scope="col">F1<span aria-hidden="true"> ↑</span></th>
+<th scope="col">IoU<span aria-hidden="true"> ↑</span></th>
+<th scope="col">Precision<span aria-hidden="true"> ↑</span></th>
+<th scope="col">Recall<span aria-hidden="true"> ↑</span></th>
+</tr></thead><tbody>
+<tr class="mr-ours"><th scope="row">MambaRefine-CD</th>
+<td>95.34<span class="mr-track" aria-hidden="true"><i style="--mr-value:95.34%"></i></span></td>
+<td>91.10<span class="mr-track" aria-hidden="true"><i style="--mr-value:91.10%"></i></span></td>
+<td>95.79</td>
+<td>94.90</td>
+</tr>
+<tr class="mr-ref"><th scope="row">Mamba-CD</th>
+<td>95.20<span class="mr-track" aria-hidden="true"><i style="--mr-value:95.20%"></i></span></td>
+<td>90.83<span class="mr-track" aria-hidden="true"><i style="--mr-value:90.83%"></i></span></td>
+<td>96.52</td>
+<td>93.91</td>
+</tr>
+<tr class="mr-ref"><th scope="row">BiFA</th>
+<td>94.37<span class="mr-track" aria-hidden="true"><i style="--mr-value:94.37%"></i></span></td>
+<td>89.34<span class="mr-track" aria-hidden="true"><i style="--mr-value:89.34%"></i></span></td>
+<td>95.15</td>
+<td>93.60</td>
+</tr>
+<tr class="mr-ref"><th scope="row">ChangeFormer</th>
+<td>89.88<span class="mr-track" aria-hidden="true"><i style="--mr-value:89.88%"></i></span></td>
+<td>81.63<span class="mr-track" aria-hidden="true"><i style="--mr-value:81.63%"></i></span></td>
+<td>91.83</td>
+<td>88.02</td>
+</tr>
+<tr class="mr-ref"><th scope="row">SNUNet</th>
+<td>83.50<span class="mr-track" aria-hidden="true"><i style="--mr-value:83.50%"></i></span></td>
+<td>71.67<span class="mr-track" aria-hidden="true"><i style="--mr-value:71.67%"></i></span></td>
+<td>85.60</td>
+<td>81.49</td>
+</tr>
+</tbody></table><p class="mr-note">MambaRefine-CD averages three EMA runs on 762 test patches at the validation-selected threshold of 0.55.</p></div>
+</article><article class="mr-card mr-boundary" aria-labelledby="mr-boundary-heading">
+<div class="mr-head"><h3 id="mr-boundary-heading">At the boundary</h3><p>DSIFN-CD · boundary evaluation checkpoints</p></div>
+<div class="mr-switch" data-mr-switch role="group" aria-label="Boundary metric" hidden><button type="button" data-mr-target="mr-bf1" aria-controls="mr-bf1" aria-pressed="true">BF1</button><button type="button" data-mr-target="mr-biou" aria-controls="mr-biou" aria-pressed="false">BIoU</button><button type="button" data-mr-target="mr-trimap" aria-controls="mr-trimap" aria-pressed="false">Trimap F1</button></div>
+<figure class="mr-figure" id="mr-bf1"><div class="mr-plot" role="group" aria-label="BF1 in percent, by variant">
+<div aria-hidden="true" class="mr-grid"><span>100</span><span>50</span><span>0</span></div>
+<div class="mr-col" style="--mr-value:61.36%"><div class="mr-post"><b>61.36</b></div><div class="mr-x"><strong>A1</strong><small>Baseline FPN</small></div></div>
+<div class="mr-col" style="--mr-value:65.94%"><div class="mr-post"><b>65.94</b></div><div class="mr-x"><strong>A4</strong><small>ARF-FPN</small></div></div>
+<div class="mr-col" style="--mr-value:65.14%"><div class="mr-post"><b>65.14</b></div><div class="mr-x"><strong>A5</strong><small>+ Residual</small></div></div>
+<div class="mr-col" style="--mr-value:71.94%"><div class="mr-post"><b>71.94</b></div><div class="mr-x"><strong>A6</strong><small>Full model</small></div></div>
+</div><figcaption class="mr-definition">Boundary F1 matches predicted and reference edges within three pixels.</figcaption></figure>
+<figure class="mr-figure" id="mr-biou"><div class="mr-plot" role="group" aria-label="BIoU in percent, by variant">
+<div aria-hidden="true" class="mr-grid"><span>100</span><span>50</span><span>0</span></div>
+<div class="mr-col" style="--mr-value:38.41%"><div class="mr-post"><b>38.41</b></div><div class="mr-x"><strong>A1</strong><small>Baseline FPN</small></div></div>
+<div class="mr-col" style="--mr-value:42.06%"><div class="mr-post"><b>42.06</b></div><div class="mr-x"><strong>A4</strong><small>ARF-FPN</small></div></div>
+<div class="mr-col" style="--mr-value:41.37%"><div class="mr-post"><b>41.37</b></div><div class="mr-x"><strong>A5</strong><small>+ Residual</small></div></div>
+<div class="mr-col" style="--mr-value:47.39%"><div class="mr-post"><b>47.39</b></div><div class="mr-x"><strong>A6</strong><small>Full model</small></div></div>
+</div><figcaption class="mr-definition">Boundary IoU measures overlap between three-pixel bands around the two contours.</figcaption></figure>
+<figure class="mr-figure" id="mr-trimap"><div class="mr-plot" role="group" aria-label="Trimap F1 in percent, by variant">
+<div aria-hidden="true" class="mr-grid"><span>100</span><span>50</span><span>0</span></div>
+<div class="mr-col" style="--mr-value:68.02%"><div class="mr-post"><b>68.02</b></div><div class="mr-x"><strong>A1</strong><small>Baseline FPN</small></div></div>
+<div class="mr-col" style="--mr-value:70.27%"><div class="mr-post"><b>70.27</b></div><div class="mr-x"><strong>A4</strong><small>ARF-FPN</small></div></div>
+<div class="mr-col" style="--mr-value:69.98%"><div class="mr-post"><b>69.98</b></div><div class="mr-x"><strong>A5</strong><small>+ Residual</small></div></div>
+<div class="mr-col" style="--mr-value:72.93%"><div class="mr-post"><b>72.93</b></div><div class="mr-x"><strong>A6</strong><small>Full model</small></div></div>
+</div><figcaption class="mr-definition">Trimap F1 measures changed-class F1 inside a three-pixel band around the reference edge.</figcaption></figure>
+<p class="mr-note">The residual head alone (A5) scores below A4. The full training and refinement pipeline (A6) gives the highest boundary scores in this study.</p>
+</article></div>
+
+</div></section>
+<section id="explore" class="block"><div class="wrap">
+ <div class="section-head"><div class="kicker">Visual comparison</div><h2>Inspect a prediction</h2><p>Compare two dates with the reference and predicted masks. Select a panel to enlarge it.</p></div>
+ <div class="sample card">
+ <div class="bar"><div class="switch dataset" role="group" aria-label="Image dataset"><button aria-pressed="true">WHU-CD</button><button aria-pressed="false">DSIFN-CD</button></div>
+ <div class="switch layers" role="group" aria-label="Comparison"><button aria-pressed="true">Masks</button><button aria-pressed="false">Errors &amp; edges</button></div>
+ <div class="paging"><button aria-label="Previous scene"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><output>03 / 04</output><button aria-label="Next scene"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+ <div class="tiles">
+ <button class="tile"><img loading="lazy" src="./static/images/whu-3-t1.webp" alt="First image"><span>First date</span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+ <button class="tile"><img loading="lazy" src="./static/images/whu-3-t2.webp" alt="Second image"><span>Second date</span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+ <button class="tile"><img loading="lazy" src="./static/images/whu-3-gt.webp" alt="Reference mask"><span>Ground truth</span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+ <button class="tile"><img loading="lazy" src="./static/images/whu-3-base.webp" alt="Baseline prediction"><span>Baseline</span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+ <button class="tile"><img loading="lazy" src="./static/images/whu-3-pred.webp" alt="MambaRefine-CD prediction"><span>MambaRefine-CD</span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+ </div>
+ <div class="legend" aria-live="polite"></div>
+ </div></div></section>
+
+<section id="cite" class="block citation"><div class="wrap">
+<div class="cite-row"><div><div class="kicker">MERCon 2026</div><h2>Citation</h2></div>
+<button class="copy"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy BibTeX</span></button></div>
+<pre id="bib"><code>@inproceedings{perera2026mambarefine,
+  title     = {{MambaRefine-CD: MambaVision with Region-Boundary Temporal Refinement}},
+  author    = {Dineth Perera and Thaariq Firdous and Oshadha Samarakoon and Roshan Godaliyadda and Parakrama Ekanayake and Vijitha Herath},
+  booktitle = {2026 Moratuwa Engineering Research Conference (MERCon)},
+  pages     = {646--651},
+  year      = {2026},
+  doi       = {10.1109/MERCon71835.2026.11691356}
+}</code></pre>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#overview"><img src="./static/images/mark.svg" alt="" width="34" height="34">MambaRefine-CD</a><span>University of Peradeniya · Sri Lanka</span><a href="#overview">Back to top <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l7-7 7 7M12 5v15"/></svg></a></div></footer>
+<dialog id="focus" aria-labelledby="focus-name"><div class="focus-top"><h3 id="focus-name">Figure</h3><a href="./static/images/architecture.webp" target="_blank" rel="noopener">Original size ↗</a><button aria-label="Close image"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div class="focus-stage"></div></dialog>
+</body>
+</html>

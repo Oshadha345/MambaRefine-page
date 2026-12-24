@@ -1,0 +1,7 @@
+*.tar.gz
+*.zip
+*.tex
+*.bib
+_src/
+_paper/
+_qa/
